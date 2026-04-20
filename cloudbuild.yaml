@@ -72,9 +72,9 @@ steps:
     args:
       - "-c"
       - |
-        BACKEND_URL="$(cat /workspace/backend-url.txt)"
+        BACKEND_URL="$$(cat /workspace/backend-url.txt)"
         docker build --platform=linux/amd64 \
-          --build-arg VITE_API_URL="${BACKEND_URL}" \
+          --build-arg VITE_API_URL="$$BACKEND_URL" \
           -t gcr.io/$PROJECT_ID/vpw-frontend:$COMMIT_SHA \
           -t gcr.io/$PROJECT_ID/vpw-frontend:latest \
           -f Dockerfile.frontend .
