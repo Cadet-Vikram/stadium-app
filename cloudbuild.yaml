@@ -24,7 +24,7 @@ steps:
     waitFor: ["build-backend"]
 
   # Deploy backend to Cloud Run
-  - name: "gcr.io/google.com/cloudsdk/toolkit/gcloud-sdk:latest"
+  - name: "gcr.io/cloud-builders/gcloud"
     id: "deploy-backend"
     entrypoint: "gcloud"
     args:
@@ -53,7 +53,7 @@ steps:
     waitFor: ["push-backend"]
 
   # Capture backend URL for the frontend build
-  - name: "gcr.io/google.com/cloudsdk/toolkit/gcloud-sdk:latest"
+  - name: "gcr.io/cloud-builders/gcloud"
     id: "get-backend-url"
     entrypoint: "sh"
     args:
@@ -91,7 +91,7 @@ steps:
     waitFor: ["build-frontend"]
 
   # Deploy frontend to Cloud Run
-  - name: "gcr.io/google.com/cloudsdk/toolkit/gcloud-sdk:latest"
+  - name: "gcr.io/cloud-builders/gcloud"
     id: "deploy-frontend"
     entrypoint: "gcloud"
     args:
