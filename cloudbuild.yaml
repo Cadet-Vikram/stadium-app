@@ -49,7 +49,7 @@ steps:
       - "--port"
       - "8080"
       - "--set-env-vars"
-      - "ENVIRONMENT=production,DEBUG=false"
+      - "ENVIRONMENT=production,DEBUG=false,DATABASE_URL=sqlite:////tmp/vpw.db"
     waitFor: ["push-backend"]
 
   # Capture backend URL for the frontend build
