@@ -6,7 +6,7 @@ steps:
       - "build"
       - "--platform=linux/amd64"
       - "-t"
-      - "gcr.io/$PROJECT_ID/vpw-backend:$COMMIT_SHA"
+      - "gcr.io/$PROJECT_ID/vpw-backend:$BUILD_ID"
       - "-t"
       - "gcr.io/$PROJECT_ID/vpw-backend:latest"
       - "-f"
@@ -20,7 +20,7 @@ steps:
     id: "push-backend"
     args:
       - "push"
-      - "gcr.io/$PROJECT_ID/vpw-backend:$COMMIT_SHA"
+      - "gcr.io/$PROJECT_ID/vpw-backend:$BUILD_ID"
     waitFor: ["build-backend"]
 
   # Deploy backend to Cloud Run
@@ -32,7 +32,7 @@ steps:
       - "deploy"
       - "vpw-backend"
       - "--image"
-      - "gcr.io/$PROJECT_ID/vpw-backend:$COMMIT_SHA"
+      - "gcr.io/$PROJECT_ID/vpw-backend:$BUILD_ID"
       - "--platform"
       - "managed"
       - "--region"
@@ -75,7 +75,7 @@ steps:
         BACKEND_URL="$$(cat /workspace/backend-url.txt)"
         docker build --platform=linux/amd64 \
           --build-arg VITE_API_URL="$$BACKEND_URL" \
-          -t gcr.io/$PROJECT_ID/vpw-frontend:$COMMIT_SHA \
+          -t gcr.io/$PROJECT_ID/vpw-frontend:$BUILD_ID \
           -t gcr.io/$PROJECT_ID/vpw-frontend:latest \
           -f Dockerfile.frontend .
     env:
@@ -87,7 +87,7 @@ steps:
     id: "push-frontend"
     args:
       - "push"
-      - "gcr.io/$PROJECT_ID/vpw-frontend:$COMMIT_SHA"
+      - "gcr.io/$PROJECT_ID/vpw-frontend:$BUILD_ID"
     waitFor: ["build-frontend"]
 
   # Deploy frontend to Cloud Run
@@ -99,7 +99,7 @@ steps:
       - "deploy"
       - "vpw-frontend"
       - "--image"
-      - "gcr.io/$PROJECT_ID/vpw-frontend:$COMMIT_SHA"
+      - "gcr.io/$PROJECT_ID/vpw-frontend:$BUILD_ID"
       - "--platform"
       - "managed"
       - "--region"
@@ -118,9 +118,9 @@ steps:
     waitFor: ["push-frontend"]
 
 images:
-  - "gcr.io/$PROJECT_ID/vpw-backend:$COMMIT_SHA"
+  - "gcr.io/$PROJECT_ID/vpw-backend:$BUILD_ID"
   - "gcr.io/$PROJECT_ID/vpw-backend:latest"
-  - "gcr.io/$PROJECT_ID/vpw-frontend:$COMMIT_SHA"
+  - "gcr.io/$PROJECT_ID/vpw-frontend:$BUILD_ID"
   - "gcr.io/$PROJECT_ID/vpw-frontend:latest"
 
 timeout: "3600s"
